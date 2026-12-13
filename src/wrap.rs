@@ -759,14 +759,14 @@ mod tests {
       fn random_buf() -> Bytes {
         let len = (0..32).choose(&mut thread_rng()).unwrap();
         let mut vec = Vec::new();
-        vec.extend((0..len).map(|_| thread_rng().gen::<u8>()));
+        vec.extend((0..len).map(|_| thread_rng().r#gen::<u8>()));
         Bytes::from(vec)
       }
 
       fn random_str() -> Utf8Bytes {
         let len = (0..32).choose(&mut thread_rng()).unwrap();
         let mut string = String::new();
-        string.extend((0..len).map(|_| thread_rng().gen::<char>()));
+        string.extend((0..len).map(|_| thread_rng().r#gen::<char>()));
         Utf8Bytes::from(string)
       }
 
