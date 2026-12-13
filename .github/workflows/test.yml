@@ -56,7 +56,7 @@ jobs:
         with:
           # Please adjust README and rust-version field in Cargo.toml files when
           # bumping version.
-          toolchain: 1.63.0
+          toolchain: 1.85.0
       - name: Build
         run: cargo build --locked --all-features
   test:
