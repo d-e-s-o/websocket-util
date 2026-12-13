@@ -1,4 +1,4 @@
-// Copyright (C) 2019-2024 Daniel Mueller <deso@posteo.net>
+// Copyright (C) 2019-2026 Daniel Mueller <deso@posteo.net>
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 use std::fmt::Debug;
@@ -796,7 +796,13 @@ mod tests {
       Ok(())
     }
 
-    serve_and_connect(test)
+    // We disable keep-alive pings here: Our server handler never reads
+    // from the socket, so any ping we were to send would neither get a
+    // pong nor be drained before the server tears down the connection,
+    // which in turn may result in the connection being reset before we
+    // had a chance to read all messages.
+    let builder = Wrapper::builder().set_ping_interval(None);
+    serve_and_connect_with_builder(builder, test)
       .await
       .try_for_each(|_| ready(Ok(())))
       .await
