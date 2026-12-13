@@ -1,4 +1,4 @@
-// Copyright (C) 2019-2024 Daniel Mueller <deso@posteo.net>
+// Copyright (C) 2019-2026 Daniel Mueller <deso@posteo.net>
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #![warn(
@@ -10,7 +10,6 @@
   missing_copy_implementations,
   missing_debug_implementations,
   missing_docs,
-  no_mangle_generic_items,
   non_shorthand_field_patterns,
   nonstandard_style,
   overflowing_literals,
