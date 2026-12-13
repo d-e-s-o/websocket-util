@@ -1,4 +1,4 @@
-// Copyright (C) 2021-2023 Daniel Mueller (deso@posteo.net)
+// Copyright (C) 2021-2026 Daniel Mueller (deso@posteo.net)
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 //! A module providing low-level building blocks for controlling a
@@ -261,8 +261,8 @@ where
   /// - `Err(..)` when the sink failed to send an item
   /// - `Ok(None)` when the message stream got closed
   /// - `Ok(Some(Err(())))` when message classification reported an
-  ///    error; the actual error still manifests through the message
-  ///    stream
+  ///   error; the actual error still manifests through the message
+  ///   stream
   pub async fn send(&mut self, item: I) -> Result<Option<Result<M::ControlMessage, ()>>, S::Error> {
     self
       .with_channel(|sink| async move { sink.send(item).await })
