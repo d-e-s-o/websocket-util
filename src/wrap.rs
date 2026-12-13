@@ -471,9 +471,9 @@ mod tests {
   use futures::future::ready;
   use futures::TryStreamExt as _;
 
+  use rand::rng;
   use rand::seq::IteratorRandom as _;
-  use rand::thread_rng;
-  use rand::Rng as _;
+  use rand::RngExt as _;
 
   use test_log::test;
 
@@ -757,21 +757,21 @@ mod tests {
   async fn stress_stream() {
     async fn test(mut stream: WebSocketStream) -> Result<(), WebSocketError> {
       fn random_buf() -> Bytes {
-        let len = (0..32).choose(&mut thread_rng()).unwrap();
+        let len = (0..32).choose(&mut rng()).unwrap();
         let mut vec = Vec::new();
-        vec.extend((0..len).map(|_| thread_rng().r#gen::<u8>()));
+        vec.extend((0..len).map(|_| rng().random::<u8>()));
         Bytes::from(vec)
       }
 
       fn random_str() -> Utf8Bytes {
-        let len = (0..32).choose(&mut thread_rng()).unwrap();
+        let len = (0..32).choose(&mut rng()).unwrap();
         let mut string = String::new();
-        string.extend((0..len).map(|_| thread_rng().r#gen::<char>()));
+        string.extend((0..len).map(|_| rng().random::<char>()));
         Utf8Bytes::from(string)
       }
 
       for _ in 0..50000 {
-        let message = match (0..5).choose(&mut thread_rng()).unwrap() {
+        let message = match (0..5).choose(&mut rng()).unwrap() {
           0 => WebSocketMessage::Pong(random_buf()),
           // Note that we can't really spam `Ping` messages here. The
           // server may actually send them itself and so if the server
