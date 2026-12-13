@@ -1,3 +1,8 @@
+Unreleased
+----------
+- Bumped minimum supported Rust version to `1.85`
+
+
 0.14.0
 ------
 - Bumped `tokio-tungstenite` dependency to `0.26`
